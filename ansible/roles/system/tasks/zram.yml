@@ -1,0 +1,25 @@
+- name: Install zram-generator
+  become: true
+  pacman:
+    name: zram-generator
+    state: present
+
+- name: Configure ZRAM device
+  become: true
+  copy:
+    dest: /etc/systemd/zram-generator.conf
+    content: |
+      [zram0]
+      zram-size = min(ram / 2, 4096)
+      compression-algorithm = zstd
+      swap-priority = 100
+      fs-type = swap
+    owner: root
+    group: root
+    mode: '0644'
+  notify: restart zram
+
+- name: Ensure zram-generator is recognized
+  become: true
+  systemd:
+    daemon_reload: true

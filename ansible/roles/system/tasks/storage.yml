@@ -1,0 +1,12 @@
+- name: Enable weekly SSD TRIM
+  become: true
+  systemd:
+    name: fstrim.timer
+    enabled: true
+    state: started
+
+- name: Enable weekly pacman cache cleanup
+  systemd:
+    name: paccache.timer
+    enabled: true
+    state: started

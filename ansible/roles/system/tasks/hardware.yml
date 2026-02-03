@@ -1,0 +1,26 @@
+---
+- name: Install CPU microcode
+  pacman:
+    name: "{{ (ansible_facts['processor'][1] == 'GenuineIntel') | ternary('intel-ucode', 'amd-ucode') }}"
+    state: present
+
+- name: Update GRUB config
+  command: grub-mkconfig -o /boot/grub/grub.cfg
+  changed_when: true
+
+
+- name: Enable PipeWire services for the user
+  become: false
+  systemd:
+    name: "{{ item }}"
+    enabled: true
+    scope: user
+  loop:
+    - pipewire.service
+    - pipewire-pulse.service
+    - wireplumber.service
+
+- name: Add user to video group for brightness control
+  user:
+    name: "{{ ansible_facts['user_id'] }}"
+    groups: video

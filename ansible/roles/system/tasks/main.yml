@@ -1,0 +1,14 @@
+# roles/system/tasks/main.yml
+- import_tasks: pacman.yml      # Mirrors and upgrades
+- import_tasks: hardware.yml    # Microcode and audio
+- import_tasks: networking.yml  # NetworkManager and Bluetooth
+
+# - name: Debug
+#   tags: debug
+#   ansible.builtin.debug:
+#     msg: "{{ ansible_facts }}"
+
+- name: Enable TLP
+  systemd:
+    name: tlp
+    enabled: true

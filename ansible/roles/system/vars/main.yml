@@ -1,0 +1,22 @@
+---
+essential_packages:
+  - base-devel
+  - git
+  - nvim
+  - zsh
+  - curl
+  - wget
+  - playerctl
+  - pipewire
+  - pipewire-pulse
+  - pipewire-alsa
+  - wireplumber
+  - pavucontrol
+  - brightnessctl
+  - networkmanager
+  # - avahi
+  - bluez
+  - bluez-utils
+  - tlp
+  - zram-generator
+  - pacman-contrib

@@ -1,0 +1,5 @@
+- name: restart zram
+  become: true
+  systemd:
+    name: systemd-zram-setup@zram0
+    state: restarted

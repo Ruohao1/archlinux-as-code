@@ -1,0 +1,15 @@
+---
+- name: Configure
+  become: true
+  gather_facts: true
+  hosts: localhost
+
+  roles:
+    - system
+    - dotfiles
+    - gui
+    - security
+    - services
+    - system
+    - tools
+    - users
